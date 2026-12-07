@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asadbek Khudayberdiev · AI/LLM Engineer</title>
+  <meta name="description" content="Portfolio of Asadbek Khudayberdiev, AI/LLM Engineer and Full-Stack Developer in Seoul: LLM post-training, a GPT trained from scratch, computer vision and ML projects.">
+  <meta property="og:title" content="Asadbek Khudayberdiev · AI/LLM Engineer">
+  <meta property="og:description" content="LLM post-training, a GPT trained from scratch, computer vision and ML projects.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Asadbek Khudayberdiev</a>
+    <ul>
+      <li><a href="#projects">AI Projects</a></li>
+      <li><a href="#fullstack">Full-Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Asadbek Khudayberdiev</h1>
+    <p class="role">AI/LLM Engineer · Full-Stack Developer · 3+ years of experience</p>
+    <p class="lead">
+      I am completing a Master's in AI Software Engineering in Seoul (expected February 2027), after more than three years
+      as a front-end and full-stack developer. My recent work is on language models: I pre-trained a small Uzbek GPT from
+      scratch and post-trained Qwen2.5 into an English tutor for Uzbek learners with SFT and DPO. In every project I write
+      down how success will be measured before training, and I report what did not work as clearly as what did.
+    </p>
+    <div class="meta">
+      <span>Seoul, South Korea</span>
+      <a href="mailto:asadbekkhudayberdiyev07@gmail.com">asadbekkhudayberdiyev07@gmail.com</a>
+      <span>+82 10-5586-0444</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="Asadbek_Khudayberdiev_CV.pdf" download>Download CV</a>
+      <a class="btn ghost" href="https://github.com/agus787-dev" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="#projects">View projects</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== AI PROJECTS ===================== -->
+<section id="projects">
+  <div class="wrap">
+    <h2>AI Projects</h2>
+    <p class="sub">Each project shows the problem, what I built, the pipeline and the measured result. Open “Details” for the full write-up.</p>
+
+    <!-- EngTutor -->
+    <article class="project">
+      <div class="head">
+        <div>
+          <h3>EngTutor: Post-Training an English Tutor LLM</h3>
+          <p class="tagline">A chat model that explains English to Uzbek learners, built by post-training a pretrained-only Qwen2.5 model.</p>
+        </div>
+        <div class="links"><a href="https://github.com/agus787-dev/engtutor-post-training" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+      <ul class="stack"><li>Qwen2.5-0.5B / 1.5B</li><li>PyTorch</li><li>Transformers</li><li>PEFT</li><li>LoRA / QLoRA</li><li>DPO</li><li>bitsandbytes</li><li>FastAPI</li><li>Kaggle T4</li></ul>
+      <div class="metrics">
+        <div class="metric"><b>16 → 46 / 70</b><span>1.5B model on a held-out test set</span></div>
+        <div class="metric"><b>1,173</b><span>SFT examples from 5 sources</span></div>
+        <div class="metric"><b>503</b><span>DPO preference pairs</span></div>
+        <div class="metric"><b>70 / 70</b><span>answers stop correctly after the fix</span></div>
+      </div>
+      <div class="twobox">
+        <div><h4>Problem</h4><p>A pretrained-only model does not answer questions; it continues text. Asked what “apple” means, base Qwen2.5-0.5B wrote a fake dictionary page. Uzbek learners need short, correct answers in Uzbek.</p></div>
+        <div><h4>What I built</h4><p>A full post-training pipeline: model spec, a fixed test set, a mixed SFT dataset, LoRA and QLoRA runs on two model sizes, a DPO stage, and a FastAPI chat UI with a model picker.</p></div>
+      </div>
+      <h4>Pipeline</h4>
+      <ul class="pipeline"><li>Model spec</li><li class="arrow">→</li><li>Test set (70 questions)</li><li class="arrow">→</li><li>SFT data (1,173)</li><li class="arrow">→</li><li class="hl">SFT: LoRA / QLoRA</li><li class="arrow">→</li><li>DPO (503 pairs)</li><li class="arrow">→</li><li>Chat UI (FastAPI)</li></ul>
+      <h4>Results on the 70-question test set</h4>
+      <div class="bars">
+        <div class="bar"><span>Base 0.5B</span><div class="track"><div class="fill" style="width:8.6%"></div></div><span class="val">6</span></div>
+        <div class="bar"><span>SFT v2 LoRA 0.5B</span><div class="track"><div class="fill" style="width:48.6%"></div></div><span class="val">34</span></div>
+        <div class="bar"><span>Base 1.5B</span><div class="track"><div class="fill" style="width:22.9%"></div></div><span class="val">16</span></div>
+        <div class="bar"><span>SFT v2 LoRA 1.5B</span><div class="track"><div class="fill" style="width:62.9%"></div></div><span class="val">44</span></div>
+        <div class="bar"><span>SFT v3 LoRA 1.5B</span><div class="track"><div class="fill" style="width:65.7%"></div></div><span class="val">46</span></div>
+        <div class="bar"><span>SFT v3 LoRA + DPO</span><div class="track"><div class="fill" style="width:65.7%"></div></div><span class="val">46</span></div>
+      </div>
+      <details>
+        <summary>Details</summary>
+        <h4>What I did</h4>
+        <ul>
+          <li>Wrote the <b>model spec</b> and the <b>70-question test set</b> (9 task types, automatic checks) before collecting any training data, so every model is judged the same way and no test question leaks into training.</li>
+          <li>Built the SFT set from five sources: 299 LLM-written seeds, a 342-word table, code-generated examples, and filtered public data (Tatoeba: 256 of 488 pairs kept; JFLEG: 196 of 1,503 kept). Removed duplicates and anything ≥ 0.98 similar to a test question.</li>
+          <li>Trained LoRA (rank 16; 1.75% of weights) and QLoRA (4-bit NF4) with one script on Kaggle after the 8 GB laptop ran out of memory.</li>
+          <li><b>Debugged a stop-token failure:</b> v1 models never stopped and produced junk tokens. The cause was <code>&lt;|im_end|&gt;</code>, an untrained embedding that LoRA cannot learn; switching to <code>&lt;|endoftext|&gt;</code> fixed all 70 answers.</li>
+          <li>Built a DPO stage: 848 prompts × 8 sampled answers, labelled by tested rules into 503 chosen/rejected pairs; DPO loss (β 0.1) plus SFT loss.</li>
+        </ul>
+        <h4>What I learned</h4>
+        <ul>
+          <li><b>SFT teaches behaviour, not knowledge.</b> Format, stopping, list counts and refusals were learned; word meanings and translation stayed weak on the small model. The biggest gain came from the larger base model (34 → 44); better data cleaned up behaviour (44 → 46).</li>
+          <li><b>Read the answers, not only the score.</b> v1 and v2 both scored 34/70, but only v2's answers were usable; one “pass” listed five seasons when asked for fruits.</li>
+          <li><b>DPO learned its pairs (accuracy 0.92) but did not move the score:</b> it can only strengthen behaviour the model already shows sometimes, and rule-labelled pairs limit it.</li>
+        </ul>
+      </details>
+    </article>
+
+    <!-- Sunbae -->
+    <article class="project">
+      <div class="head">
+        <div>
+          <h3>Sunbae: Uzbek GPT Model Trained from Scratch</h3>
+          <p class="tagline">A small Uzbek language model with a web playground: the first step toward an assistant for Uzbek students in Korea (<i>sunbae</i>: a senior who guides).</p>
+        </div>
+        <div class="links">
+          <a href="https://github.com/agus787-dev/sunbae" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/agus787-dev/sunbae-web" target="_blank" rel="noopener">GitHub (web)</a>
+        </div>
+      </div>
+      <ul class="stack"><li>PyTorch</li><li>Hugging Face Tokenizers</li><li>FastAPI</li><li>Docker</li><li>Railway</li><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li></ul>
+      <div class="metrics">
+        <div class="metric"><b>570K docs</b><span>~1.23B characters, 3 sources</span></div>
+        <div class="metric"><b>13.8M</b><span>parameters, trained on 262M tokens</span></div>
+        <div class="metric"><b>23.5</b><span>validation perplexity (loss 3.156)</span></div>
+        <div class="metric"><b>2.24</b><span>tokens per word (8K BPE)</span></div>
+      </div>
+      <div class="twobox">
+        <div><h4>Problem</h4><p>Uzbek has little clean, openly licensed text, and general models handle it poorly. I wanted to understand every stage of building a language model by doing it in a low-resource language.</p></div>
+        <div><h4>What I built</h4><p>The whole pre-training pipeline in Uzbek: source selection, cleaning and PII masking, a trained tokenizer, a GPT-style decoder and its training run, an inference API and a React playground.</p></div>
+      </div>
+      <h4>Pipeline</h4>
+      <ul class="pipeline"><li>3 licensed sources</li><li class="arrow">→</li><li>Clean, filter, dedup, PII</li><li class="arrow">→</li><li>Mixture (570K docs)</li><li class="arrow">→</li><li>BPE tokenizer 8K</li><li class="arrow">→</li><li>Dataset (328M tokens)</li><li class="arrow">→</li><li class="hl">Train 13.8M GPT</li><li class="arrow">→</li><li>API + web app</li></ul>
+      <details>
+        <summary>Details</summary>
+        <h4>What I did</h4>
+        <ul>
+          <li>Listed each source with its license, provenance and mixture weight; processed FineWeb-2 Uzbek, Uzbek news and Uzbek Wikipedia through cleaning, filtering, exact deduplication and PII masking, with a manifest of statistics for every step.</li>
+          <li>Mixed the sources with cross-source deduplication and a cap on the largest one: 570,222 documents, about 1.23B characters (FineWeb-2 36%, news 33%, Wikipedia 31%).</li>
+          <li>Trained a byte-level BPE tokenizer (vocab 8,000) and measured fertility on held-out documents: 2.24 tokens per word.</li>
+          <li>Designed the model against the data budget (about 24 tokens per parameter) and passed 4 sanity checks before training; trained with warm-up and cosine learning rate, gradient accumulation, mixed precision and resumable checkpoints.</li>
+          <li>Exported a 28 MB fp16 model, served it with FastAPI in Docker, and built a React 19 site with a text-continuation playground, a token view, sampling controls and light/dark themes.</li>
+        </ul>
+        <h4>Key numbers</h4>
+        <ul>
+          <li>Model: 6 layers, d<sub>model</sub> 384, 6 heads, context 256, ~13.8M parameters (tied embeddings).</li>
+          <li>Data: 328.3M train / 3.2M validation tokens; 8,000 steps, ~262M tokens on a Colab T4 (fp16).</li>
+          <li>Best result: validation loss 3.156, perplexity ~23.5.</li>
+        </ul>
+        <h4>Next step</h4>
+        <ul><li>This is a base model: it continues Uzbek text but does not chat yet. The next step is SFT on question–answer data about student life in Korea, using what I learned in EngTutor.</li></ul>
+      </details>
+    </article>
+
+    <!-- Sit / Jump -->
+    <article class="project">
+      <div class="head">
+        <div>
+          <h3>Sit / Jump: Video Action Recognition</h3>
+          <p class="tagline">Detects whether a person in a video clip is sitting or jumping, from raw dataset to a deployed web app.</p>
+        </div>
+        <div class="links">
+          <a href="https://sit-jump-classifier-frontend.vercel.app" target="_blank" rel="noopener">Live</a>
+          <a href="https://github.com/agus787-dev/sit-jump-classifier" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <ul class="stack"><li>PyTorch</li><li>OpenCV</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>Hugging Face Spaces</li><li>React</li><li>TypeScript</li></ul>
+      <div class="metrics">
+        <div class="metric"><b>76.7%</b><span>best validation accuracy</span></div>
+        <div class="metric"><b>12 frames</b><span>per clip, split by video</span></div>
+        <div class="metric"><b>7 stages</b><span>one-command pipeline</span></div>
+        <div class="metric"><b>CI/CD</b><span>tests → image → Space → health check</span></div>
+      </div>
+      <div class="twobox">
+        <div><h4>Problem</h4><p>A single frame often cannot tell sitting down from jumping; the model has to use motion over time. Video data also leaks easily: frames from one clip look almost identical.</p></div>
+        <div><h4>What I built</h4><p>A reproducible 7-stage training pipeline on HMDB51, a frame-sequence CNN, a tested FastAPI service deployed by CI/CD, and a React app for uploading a video and reading the prediction.</p></div>
+      </div>
+      <h4>Pipeline</h4>
+      <ul class="pipeline"><li>Download archive</li><li class="arrow">→</li><li>Extract frames</li><li class="arrow">→</li><li>12 frames per clip</li><li class="arrow">→</li><li class="hl">Train CNN</li><li class="arrow">→</li><li>Evaluate &amp; plot</li><li class="arrow">→</li><li>CI/CD to HF Spaces</li><li class="arrow">→</li><li>React app</li></ul>
+      <details>
+        <summary>Details</summary>
+        <ul>
+          <li>Wrote the pipeline as 7 scripted stages that run with one command and can restart from any stage.</li>
+          <li>Sampled 12 evenly spaced 128×128 frames per clip and <b>split train, validation and test by video, not by frame</b>, so frames from one clip never appear in two splits.</li>
+          <li>Model: a shared CNN encoder (2 conv blocks → 32-d feature) applied to every frame, temporal average pooling, then an MLP classifier.</li>
+          <li>Served it with FastAPI: <code>/predict</code> for AVI, MP4, MOV and MKV (configurable 100 MiB limit), <code>/health</code>, <code>/ready</code> and environment-configured CORS.</li>
+          <li>GitHub Actions runs 6 API tests, builds the Docker image, pushes it to Hugging Face Spaces and waits until the live Space reports healthy.</li>
+          <li>React + TypeScript app: drag-and-drop upload, video preview, per-class probability bars and a live server-status badge.</li>
+        </ul>
+      </details>
+    </article>
+
+    <!-- Korean food -->
+    <article class="project">
+      <div class="head">
+        <div>
+          <h3>Korean Food Image Classifier</h3>
+          <p class="tagline">Separates two dishes that look alike, bibimbap and fried rice, and serves the model behind a protected API.</p>
+        </div>
+        <div class="links">
+          <a href="https://korean-food-classifier-frontend.vercel.app" target="_blank" rel="noopener">Live</a>
+          <a href="https://github.com/agus787-dev/korean-food-binary-classifier" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <ul class="stack"><li>PyTorch</li><li>torchvision</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>Hugging Face Spaces</li><li>React</li><li>TypeScript</li></ul>
+      <div class="metrics">
+        <div class="metric"><b>52% → 79%</b><span>validation accuracy after 5 epochs</span></div>
+        <div class="metric"><b>2,000</b><span>Food-101 images, 2 classes</span></div>
+        <div class="metric"><b>0</b><span>images shared between splits</span></div>
+      </div>
+      <div class="twobox">
+        <div><h4>Problem</h4><p>Both dishes are rice with toppings in a bowl, so colour alone is not enough. A small dataset also makes it easy to fool yourself with a buggy pipeline.</p></div>
+        <div><h4>What I built</h4><p>A CNN trained on 2,000 Food-101 images after explicit sanity checks, an API-key-protected FastAPI endpoint with upload validation, and a React front end.</p></div>
+      </div>
+      <details>
+        <summary>Details</summary>
+        <ul>
+          <li>Split 600 / 150 / 250 images per class into train, validation and test, with an automated check that no image appears in two splits.</li>
+          <li><b>Checked the pipeline before training:</b> compared a hand-written cross-entropy with PyTorch's, and confirmed the model can overfit a single batch (loss → 0.0001).</li>
+          <li>Trained a lightweight CNN at 128×128.</li>
+          <li>Served it with FastAPI: <code>/predict</code> protected by an API key, accepting JPEG, PNG and WebP up to 5 MB; packaged in Docker and deployed to Hugging Face Spaces by GitHub Actions.</li>
+          <li>React + TypeScript front end with upload, result card and theme toggle; CI lint and build.</li>
+        </ul>
+      </details>
+    </article>
+
+    <!-- Hotel -->
+    <article class="project">
+      <div class="head">
+        <div>
+          <h3>Hotel Booking Cancellation Prediction</h3>
+          <p class="tagline">Predicts whether a reservation will be cancelled, with an MLOps pipeline that deploys to AWS.</p>
+        </div>
+        <div class="links"><a href="https://github.com/agus787-dev/hotel-booking-cancellation-prediction" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+      <ul class="stack"><li>Scikit-learn</li><li>imbalanced-learn</li><li>FastAPI</li><li>Gradio</li><li>Docker</li><li>Docker Hub</li><li>GitHub Actions</li><li>AWS EC2</li></ul>
+      <div class="metrics">
+        <div class="metric"><b>F1 0.79</b><span>best cross-validated score</span></div>
+        <div class="metric"><b>119K</b><span>bookings (95K train / 24K test)</span></div>
+        <div class="metric"><b>AWS EC2</b><span>deployed by GitHub Actions</span></div>
+      </div>
+      <div class="twobox">
+        <div><h4>Problem</h4><p>Cancellations are the minority class, so accuracy is misleading, and resampling done in the wrong place leaks test information into training.</p></div>
+        <div><h4>What I built</h4><p>One leakage-safe pipeline (feature selection, SMOTE, ExtraTrees), a tuned decision threshold stored with the model, and a CI/CD pipeline that tests a live container and deploys it to EC2.</p></div>
+      </div>
+      <h4>Pipeline</h4>
+      <ul class="pipeline"><li>119,390 bookings</li><li class="arrow">→</li><li>Feature selection</li><li class="arrow">→</li><li>SMOTE (train only)</li><li class="arrow">→</li><li class="hl">ExtraTrees + search</li><li class="arrow">→</li><li>Threshold tuning</li><li class="arrow">→</li><li>Docker Hub → EC2</li></ul>
+      <details>
+        <summary>Details</summary>
+        <ul>
+          <li>Cleaned the data into 95,318 training and 23,830 test bookings.</li>
+          <li>Put <code>SelectFromModel</code> (ExtraTrees, median threshold), SMOTE and the ExtraTrees classifier <b>inside one imbalanced-learn pipeline</b>, so resampling never touches validation or test data.</li>
+          <li>Tuned with <code>RandomizedSearchCV</code> (15 candidates, 3-fold CV, F1 scoring) over depth, features, split criteria and class weights.</li>
+          <li>Saved a tuned decision threshold with the encoders and scalers; single and batch prediction return label, probability and threshold.</li>
+          <li>GitHub Actions builds the image, pushes it to Docker Hub, runs a health and prediction test in a container, then deploys to AWS EC2 over SSH; a Gradio demo sits next to the FastAPI service.</li>
+        </ul>
+      </details>
+    </article>
+
+    <!-- Order returns -->
+    <article class="project">
+      <div class="head">
+        <div>
+          <h3>E-commerce Order Return Prediction</h3>
+          <p class="tagline">Predicts whether an order will be returned, comparing classical models with a neural network.</p>
+        </div>
+        <div class="links">
+          <a href="https://orderreturnfrontend-src.vercel.app" target="_blank" rel="noopener">Live</a>
+          <a href="https://github.com/agus787-dev/order_return_prediction" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <ul class="stack"><li>Pandas</li><li>Scikit-learn</li><li>PyTorch</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li><li>GitHub Actions</li><li>React</li></ul>
+      <div class="metrics">
+        <div class="metric"><b>ROC-AUC 0.73</b><span>best model</span></div>
+        <div class="metric"><b>F1 0.65</b><span>recall 0.69, noisy target</span></div>
+        <div class="metric"><b>100K</b><span>orders, 227 encoded features</span></div>
+      </div>
+      <div class="twobox">
+        <div><h4>Problem</h4><p>Returns are noisy and depend on many weak signals. The question was whether a neural network beats well-engineered classical models on tabular data.</p></div>
+        <div><h4>What I built</h4><p>Three modelling tiers on 100,000 orders, a typed FastAPI service, and a React dashboard where a user enters an order and sees the prediction.</p></div>
+      </div>
+      <details>
+        <summary>Details</summary>
+        <ul>
+          <li>Built a Scikit-learn baseline, then improved feature-engineered models, then a PyTorch MLP on 227 encoded features (64K / 16K / 20K split, early stopping).</li>
+          <li>Served the model with FastAPI and Pydantic request and response schemas, packaged in Docker and deployed to Hugging Face Spaces by GitHub Actions.</li>
+          <li>React dashboard with an order form, summary and prediction view, deployed on Vercel.</li>
+          <li><b>Honest note:</b> the classical models and the MLP were evaluated with different preprocessing and test splits, so the comparison is not row-for-row. I documented this in the repository instead of claiming a winner.</li>
+        </ul>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== FULL-STACK ===================== -->
+<section id="fullstack" class="alt">
+  <div class="wrap">
+    <h2>Full-Stack Projects</h2>
+    <p class="sub">Production web applications I built at work. The code belongs to the company, so only the product sites are linked.</p>
+    <div class="grid2">
+      <div class="item">
+        <div class="head" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+          <div><h3>Edu Tizim</h3><div class="meta">CRM for education centres</div></div>
+          <div class="links"><a href="http://edutizim.uz/" target="_blank" rel="noopener">Live</a></div>
+        </div>
+        <ul class="stack"><li>React</li><li>Socket.IO</li><li>Firebase</li><li>react-i18next</li></ul>
+        <ul>
+          <li>Built real-time chat and notifications with Socket.IO and Firebase.</li>
+          <li>Made the web application 40% faster through caching and code optimization.</li>
+          <li>Localized the application into multiple languages with react-i18next.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="head" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+          <div><h3>Bito</h3><div class="meta">ERP for business automation</div></div>
+          <div class="links"><a href="https://sales.bito.uz/" target="_blank" rel="noopener">Live</a></div>
+        </div>
+        <ul class="stack"><li>React</li></ul>
+        <ul>
+          <li>Built sales, discount and product-return flows that keep working offline, without an Internet connection.</li>
+          <li>Built ordering and inventory management for goods and raw materials.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Both sites are the product pages; the application itself is shown in a demo that can be booked there.</p>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="row">
+        <div class="when">Apr 2025 – Present<br>Seoul, South Korea</div>
+        <div>
+          <h3>ML/DL Teaching Assistant</h3>
+          <div class="org">Freelance</div>
+          <ul>
+            <li>Run practice sessions on supervised learning, neural networks, CNNs and model evaluation in Python.</li>
+            <li>Help students debug training code and restructure notebooks into modular, reproducible projects.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Apr 2023 – Mar 2025<br>Tashkent, Uzbekistan</div>
+        <div>
+          <h3>Full-Stack Web Developer</h3>
+          <div class="org">DataSite · IT consulting &amp; software development</div>
+          <ul>
+            <li>Built and maintained client web applications on a React / Next.js front end and Node.js / Express / MongoDB back end.</li>
+            <li>Designed login and access control with JWT, OAuth 2.0 and server-side sessions.</li>
+            <li>Added real-time updates using Socket.IO; took part in sprint planning and peer code review.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Dec 2021 – Mar 2023<br>Tashkent, Uzbekistan</div>
+        <div>
+          <h3>Front-End Developer</h3>
+          <div class="org">Unical Solutions · web, mobile &amp; e-commerce projects</div>
+          <ul>
+            <li>Moved data fetching to TanStack Query, adding caching and cutting duplicate API requests.</li>
+            <li>Connected UIs to REST and WebSocket services; refactored components around SOLID principles.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Jul 2021 – Oct 2021<br>Andijan, Uzbekistan</div>
+        <div>
+          <h3>Front-End Developer Intern</h3>
+          <div class="org">Root Academy</div>
+          <ul><li>Contributed React components to live client projects during a 3-month internship.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS & EDUCATION ===================== -->
+<section id="skills" class="alt">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools I have used in the projects above.</p>
+    <dl class="skills">
+      <dt>LLMs</dt><dd>Transformer architecture, pre-training from scratch, BPE tokenizer training, SFT, LoRA / QLoRA (PEFT, bitsandbytes), RLHF, DPO, RAG, evaluation design, Hugging Face Transformers, Qwen2.5, prompt engineering</dd>
+      <dt>Deep Learning</dt><dd>PyTorch, CNNs, image classification, video action recognition, mixed-precision (AMP) training, OpenCV</dd>
+      <dt>ML &amp; Data</dt><dd>Scikit-learn, imbalanced-learn (SMOTE), hyperparameter search, cross-validation, Pandas, NumPy, data cleaning, deduplication, PII masking</dd>
+      <dt>MLOps</dt><dd>FastAPI, Docker, GitHub Actions, pytest, Hugging Face Spaces, AWS EC2, Railway, Kaggle / Colab GPUs</dd>
+      <dt>Frontend</dt><dd>React 19, Next.js, TypeScript, Vite, Tailwind CSS, TanStack Query, Redux Toolkit, Material UI</dd>
+      <dt>Backend &amp; Tools</dt><dd>Node.js, Express, MongoDB, MySQL, REST, JWT, OAuth 2.0, Socket.IO, Git, Linux</dd>
+    </dl>
+
+    <h2 style="margin-top:48px">Education</h2>
+    <div class="timeline">
+      <div class="row">
+        <div class="when">2025 – Feb 2027 (expected)<br>Seoul, South Korea</div>
+        <div><h3>Master's in AI Software Engineering</h3><div class="org">Seoul Media Institute of Technology</div>
+        <p style="margin:0;font-size:15px">Data-centric AI, applied AI technology, RLHF, data processing and visualization</p></div>
+      </div>
+      <div class="row">
+        <div class="when">2019 – 2023<br>Tashkent, Uzbekistan</div>
+        <div><h3>Bachelor's in Computer Engineering (Multimedia Technologies)</h3><div class="org">Tashkent University of Information Technologies</div>
+        <p style="margin:0;font-size:15px">Computer animation, 3D technology, virtual reality, multimedia systems</p></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:48px">Languages</h2>
+    <p style="margin:0">Uzbek (native) · English (fluent) · Russian (intermediate) · Korean (pre-intermediate)</p>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub" style="margin-bottom:0">Open to AI/ML and LLM engineering roles and internships in Korea.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:asadbekkhudayberdiyev07@gmail.com">Email me</a>
+      <a class="btn ghost" href="Asadbek_Khudayberdiev_CV.pdf" download>Download CV</a>
+      <a class="btn ghost" href="https://github.com/agus787-dev" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Asadbek Khudayberdiev</footer>
+
+</body>
+</html>

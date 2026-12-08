@@ -1,13 +1,24 @@
-# Asadbek Khudayberdiev — Portfolio
+# Asadbek Khudayberdiev — Portfolio website
 
-Static portfolio site (HTML + CSS, no build step).
+Live: **https://asadbek-khudayberdiev.vercel.app** · Korean: [?lang=ko](https://asadbek-khudayberdiev.vercel.app/?lang=ko)
 
-## Deploy on Vercel
-1. Push this folder to a GitHub repository (e.g. portfolio).
-2. On vercel.com: **Add New → Project → Import** the repository.
-3. Framework preset: **Other**. Leave build command and output directory empty.
-4. Click **Deploy**.
+A static, dependency-free portfolio (HTML + CSS + vanilla JavaScript), deployed on Vercel.
+
+## Features
+- Animated neural-network background in the hero, with a typing line
+- AI projects as bento cards, filterable by LLM / Computer Vision / ML / RL
+- Skills drawn as an interactive neural network (skill areas → hidden layers → roles)
+- English / Korean switch (remembers the choice; `?lang=ko` opens Korean)
+- Responsive layout and `prefers-reduced-motion` support
+
+## Files
+| File | Purpose |
+|---|---|
+| `index.html` | Page content (English) |
+| `i18n.js` | Korean translations |
+| `app.js` | Animations, filters, skills network, language switch |
+| `styles.css` | Styles |
+| `Asadbek_Khudayberdiev_CV.pdf` | CV linked from the "Download CV" buttons |
 
 ## Update
-- Text: edit index.html.
-- CV: replace Asadbek_Khudayberdiev_CV.pdf with the new file (same name).
+Edit the files and push to `main`; Vercel redeploys automatically.

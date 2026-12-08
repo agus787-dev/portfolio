@@ -22,28 +22,33 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language / 언어 변경">한국어</button>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <h1>Asadbek Khudayberdiev</h1>
-    <p class="role">AI/LLM Engineer · Full-Stack Developer · 3+ years of experience</p>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><span class="pulse"></span>Open to AI/LLM engineering roles &amp; internships in Korea</p>
+    <h1>Asadbek<br><span class="grad">Khudayberdiev</span></h1>
+    <p class="role">AI/LLM Engineer · Full-Stack Developer</p>
+    <p class="typing"><span id="typedPrefix">I </span><span id="typed">post-train language models</span><span class="caret"></span></p>
     <p class="lead">
-      I am completing a Master's in AI Software Engineering in Seoul (expected February 2027), after more than three years
-      as a front-end and full-stack developer. My recent work is on language models: I pre-trained a small Uzbek GPT from
-      scratch and post-trained Qwen2.5 into an English tutor for Uzbek learners with SFT and DPO. In every project I write
-      down how success will be measured before training, and I report what did not work as clearly as what did.
+      Master's student in AI Software Engineering in Seoul (graduating February 2027) with 3+ years as a front-end and
+      full-stack developer. I pre-trained a small Uzbek GPT from scratch and post-trained Qwen2.5 into an English tutor for
+      Uzbek learners. In every project I write down how success will be measured before training, and I report what did
+      not work as clearly as what did.
     </p>
-    <div class="meta">
-      <span>Seoul, South Korea</span>
-      <a href="mailto:asadbekkhudayberdiyev07@gmail.com">asadbekkhudayberdiyev07@gmail.com</a>
-      <span>+82 10-5586-0444</span>
-    </div>
     <div class="btns">
       <a class="btn primary" href="Asadbek_Khudayberdiev_CV.pdf" download>Download CV</a>
       <a class="btn ghost" href="https://github.com/agus787-dev" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="#projects">View projects</a>
+      <a class="btn ghost" href="#projects">View projects ↓</a>
+    </div>
+    <div class="stats">
+      <div><b>13.8M</b><span>parameter GPT trained from scratch</span></div>
+      <div><b>16 → 46</b><span>/ 70 after post-training Qwen2.5-1.5B</span></div>
+      <div><b>7</b><span>AI projects, each with an API</span></div>
+      <div><b>3+</b><span>years of web development</span></div>
     </div>
   </div>
 </header>
@@ -51,30 +56,33 @@
 <!-- ===================== AI PROJECTS ===================== -->
 <section id="projects">
   <div class="wrap">
+    <p class="kicker">01 · Machine learning</p>
     <h2>AI Projects</h2>
     <p class="sub">Each project shows the problem, what I built, the pipeline and the measured result. Open “Details” for the full write-up.</p>
+    <div class="filters" role="tablist" aria-label="Filter projects">
+      <button class="on" data-f="all">All</button>
+      <button data-f="llm">LLM</button>
+      <button data-f="cv">Computer Vision</button>
+      <button data-f="ml">Machine Learning</button>
+      <button data-f="rl">Reinforcement Learning</button>
+    </div>
 
     <!-- EngTutor -->
-    <article class="project">
-      <div class="head">
-        <div>
-          <h3>EngTutor: Post-Training an English Tutor LLM</h3>
-          <p class="tagline">A chat model that explains English to Uzbek learners, built by post-training a pretrained-only Qwen2.5 model.</p>
-        </div>
+    <article class="project bento" data-cat="llm">
+      <div class="bx title">
+        <div class="bx-cat">01 · LLM · Post-training</div>
+        <h3>EngTutor: Post-Training an English Tutor LLM</h3>
+        <p class="tagline">A chat model that explains English to Uzbek learners, built by post-training a pretrained-only Qwen2.5 model.</p>
         <div class="links"><a href="https://github.com/agus787-dev/engtutor-post-training" target="_blank" rel="noopener">GitHub</a></div>
       </div>
-      <ul class="stack"><li>Qwen2.5-0.5B / 1.5B</li><li>PyTorch</li><li>Transformers</li><li>PEFT</li><li>LoRA / QLoRA</li><li>DPO</li><li>bitsandbytes</li><li>FastAPI</li><li>Kaggle T4</li></ul>
       <div class="metrics">
         <div class="metric"><b>16 → 46 / 70</b><span>1.5B model on a held-out test set</span></div>
         <div class="metric"><b>1,173</b><span>SFT examples from 5 sources</span></div>
         <div class="metric"><b>503</b><span>DPO preference pairs</span></div>
         <div class="metric"><b>70 / 70</b><span>answers stop correctly after the fix</span></div>
       </div>
-      <div class="twobox">
-        <div><h4>Problem</h4><p>A pretrained-only model does not answer questions; it continues text. Asked what “apple” means, base Qwen2.5-0.5B wrote a fake dictionary page. Uzbek learners need short, correct answers in Uzbek.</p></div>
-        <div><h4>What I built</h4><p>A full post-training pipeline: model spec, a fixed test set, a mixed SFT dataset, LoRA and QLoRA runs on two model sizes, a DPO stage, and a FastAPI chat UI with a model picker.</p></div>
-      </div>
-      <h4>Pipeline</h4>
+      <div class="bx viz">
+        <h4>Pipeline</h4>
       <ul class="pipeline"><li>Model spec</li><li class="arrow">→</li><li>Test set (70 questions)</li><li class="arrow">→</li><li>SFT data (1,173)</li><li class="arrow">→</li><li class="hl">SFT: LoRA / QLoRA</li><li class="arrow">→</li><li>DPO (503 pairs)</li><li class="arrow">→</li><li>Chat UI (FastAPI)</li></ul>
       <h4>Results on the 70-question test set</h4>
       <div class="bars">
@@ -85,7 +93,17 @@
         <div class="bar"><span>SFT v3 LoRA 1.5B</span><div class="track"><div class="fill" style="width:65.7%"></div></div><span class="val">46</span></div>
         <div class="bar"><span>SFT v3 LoRA + DPO</span><div class="track"><div class="fill" style="width:65.7%"></div></div><span class="val">46</span></div>
       </div>
-      <details>
+      </div>
+      <div class="bx story">
+        <div class="twobox">
+        <div><h4>Problem</h4><p>A pretrained-only model does not answer questions; it continues text. Asked what “apple” means, base Qwen2.5-0.5B wrote a fake dictionary page. Uzbek learners need short, correct answers in Uzbek.</p></div>
+        <div><h4>What I built</h4><p>A full post-training pipeline: model spec, a fixed test set, a mixed SFT dataset, LoRA and QLoRA runs on two model sizes, a DPO stage, and a FastAPI chat UI with a model picker.</p></div>
+      </div>
+      </div>
+      <div class="bx stacktile"><div class="bx-label">Stack</div>
+        <ul class="stack"><li>Qwen2.5-0.5B / 1.5B</li><li>PyTorch</li><li>Transformers</li><li>PEFT</li><li>LoRA / QLoRA</li><li>DPO</li><li>bitsandbytes</li><li>FastAPI</li><li>Kaggle T4</li></ul>
+      </div>
+      <details class="bx more">
         <summary>Details</summary>
         <h4>What I did</h4>
         <ul>
@@ -105,31 +123,36 @@
     </article>
 
     <!-- Sunbae -->
-    <article class="project">
-      <div class="head">
-        <div>
-          <h3>Sunbae: Uzbek GPT Model Trained from Scratch</h3>
-          <p class="tagline">A small Uzbek language model with a web playground: the first step toward an assistant for Uzbek students in Korea (<i>sunbae</i>: a senior who guides).</p>
-        </div>
+    <article class="project bento" data-cat="llm">
+      <div class="bx title">
+        <div class="bx-cat">02 · LLM · Pre-training</div>
+        <h3>Sunbae: Uzbek GPT Model Trained from Scratch</h3>
+        <p class="tagline">A small Uzbek language model with a web playground: the first step toward an assistant for Uzbek students in Korea (<i>sunbae</i>: a senior who guides).</p>
         <div class="links">
           <a href="https://github.com/agus787-dev/sunbae" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/agus787-dev/sunbae-web" target="_blank" rel="noopener">GitHub (web)</a>
         </div>
       </div>
-      <ul class="stack"><li>PyTorch</li><li>Hugging Face Tokenizers</li><li>FastAPI</li><li>Docker</li><li>Railway</li><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li></ul>
       <div class="metrics">
         <div class="metric"><b>570K docs</b><span>~1.23B characters, 3 sources</span></div>
         <div class="metric"><b>13.8M</b><span>parameters, trained on 262M tokens</span></div>
         <div class="metric"><b>23.5</b><span>validation perplexity (loss 3.156)</span></div>
         <div class="metric"><b>2.24</b><span>tokens per word (8K BPE)</span></div>
       </div>
-      <div class="twobox">
+      <div class="bx viz">
+        <h4>Pipeline</h4>
+      <ul class="pipeline"><li>3 licensed sources</li><li class="arrow">→</li><li>Clean, filter, dedup, PII</li><li class="arrow">→</li><li>Mixture (570K docs)</li><li class="arrow">→</li><li>BPE tokenizer 8K</li><li class="arrow">→</li><li>Dataset (328M tokens)</li><li class="arrow">→</li><li class="hl">Train 13.8M GPT</li><li class="arrow">→</li><li>API + web app</li></ul>
+      </div>
+      <div class="bx story">
+        <div class="twobox">
         <div><h4>Problem</h4><p>Uzbek has little clean, openly licensed text, and general models handle it poorly. I wanted to understand every stage of building a language model by doing it in a low-resource language.</p></div>
         <div><h4>What I built</h4><p>The whole pre-training pipeline in Uzbek: source selection, cleaning and PII masking, a trained tokenizer, a GPT-style decoder and its training run, an inference API and a React playground.</p></div>
       </div>
-      <h4>Pipeline</h4>
-      <ul class="pipeline"><li>3 licensed sources</li><li class="arrow">→</li><li>Clean, filter, dedup, PII</li><li class="arrow">→</li><li>Mixture (570K docs)</li><li class="arrow">→</li><li>BPE tokenizer 8K</li><li class="arrow">→</li><li>Dataset (328M tokens)</li><li class="arrow">→</li><li class="hl">Train 13.8M GPT</li><li class="arrow">→</li><li>API + web app</li></ul>
-      <details>
+      </div>
+      <div class="bx stacktile"><div class="bx-label">Stack</div>
+        <ul class="stack"><li>PyTorch</li><li>Hugging Face Tokenizers</li><li>FastAPI</li><li>Docker</li><li>Railway</li><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li></ul>
+      </div>
+      <details class="bx more">
         <summary>Details</summary>
         <h4>What I did</h4>
         <ul>
@@ -151,31 +174,36 @@
     </article>
 
     <!-- Sit / Jump -->
-    <article class="project">
-      <div class="head">
-        <div>
-          <h3>Sit / Jump: Video Action Recognition</h3>
-          <p class="tagline">Detects whether a person in a video clip is sitting or jumping, from raw dataset to a deployed web app.</p>
-        </div>
+    <article class="project bento" data-cat="cv">
+      <div class="bx title">
+        <div class="bx-cat">03 · Computer vision · Video</div>
+        <h3>Sit / Jump: Video Action Recognition</h3>
+        <p class="tagline">Detects whether a person in a video clip is sitting or jumping, from raw dataset to a deployed web app.</p>
         <div class="links">
           <a href="https://sit-jump-classifier-frontend.vercel.app" target="_blank" rel="noopener">Live</a>
           <a href="https://github.com/agus787-dev/sit-jump-classifier" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <ul class="stack"><li>PyTorch</li><li>OpenCV</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>Hugging Face Spaces</li><li>React</li><li>TypeScript</li></ul>
       <div class="metrics">
         <div class="metric"><b>76.7%</b><span>best validation accuracy</span></div>
         <div class="metric"><b>12 frames</b><span>per clip, split by video</span></div>
         <div class="metric"><b>7 stages</b><span>one-command pipeline</span></div>
         <div class="metric"><b>CI/CD</b><span>tests → image → Space → health check</span></div>
       </div>
-      <div class="twobox">
+      <div class="bx viz">
+        <h4>Pipeline</h4>
+      <ul class="pipeline"><li>Download archive</li><li class="arrow">→</li><li>Extract frames</li><li class="arrow">→</li><li>12 frames per clip</li><li class="arrow">→</li><li class="hl">Train CNN</li><li class="arrow">→</li><li>Evaluate &amp; plot</li><li class="arrow">→</li><li>CI/CD to HF Spaces</li><li class="arrow">→</li><li>React app</li></ul>
+      </div>
+      <div class="bx story">
+        <div class="twobox">
         <div><h4>Problem</h4><p>A single frame often cannot tell sitting down from jumping; the model has to use motion over time. Video data also leaks easily: frames from one clip look almost identical.</p></div>
         <div><h4>What I built</h4><p>A reproducible 7-stage training pipeline on HMDB51, a frame-sequence CNN, a tested FastAPI service deployed by CI/CD, and a React app for uploading a video and reading the prediction.</p></div>
       </div>
-      <h4>Pipeline</h4>
-      <ul class="pipeline"><li>Download archive</li><li class="arrow">→</li><li>Extract frames</li><li class="arrow">→</li><li>12 frames per clip</li><li class="arrow">→</li><li class="hl">Train CNN</li><li class="arrow">→</li><li>Evaluate &amp; plot</li><li class="arrow">→</li><li>CI/CD to HF Spaces</li><li class="arrow">→</li><li>React app</li></ul>
-      <details>
+      </div>
+      <div class="bx stacktile"><div class="bx-label">Stack</div>
+        <ul class="stack"><li>PyTorch</li><li>OpenCV</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>Hugging Face Spaces</li><li>React</li><li>TypeScript</li></ul>
+      </div>
+      <details class="bx more">
         <summary>Details</summary>
         <ul>
           <li>Wrote the pipeline as 7 scripted stages that run with one command and can restart from any stage.</li>
@@ -189,28 +217,31 @@
     </article>
 
     <!-- Korean food -->
-    <article class="project">
-      <div class="head">
-        <div>
-          <h3>Korean Food Image Classifier</h3>
-          <p class="tagline">Separates two dishes that look alike, bibimbap and fried rice, and serves the model behind a protected API.</p>
-        </div>
+    <article class="project bento" data-cat="cv">
+      <div class="bx title">
+        <div class="bx-cat">04 · Computer vision · Image</div>
+        <h3>Korean Food Image Classifier</h3>
+        <p class="tagline">Separates two dishes that look alike, bibimbap and fried rice, and serves the model behind a protected API.</p>
         <div class="links">
           <a href="https://korean-food-classifier-frontend.vercel.app" target="_blank" rel="noopener">Live</a>
           <a href="https://github.com/agus787-dev/korean-food-binary-classifier" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <ul class="stack"><li>PyTorch</li><li>torchvision</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>Hugging Face Spaces</li><li>React</li><li>TypeScript</li></ul>
       <div class="metrics">
         <div class="metric"><b>52% → 79%</b><span>validation accuracy after 5 epochs</span></div>
         <div class="metric"><b>2,000</b><span>Food-101 images, 2 classes</span></div>
         <div class="metric"><b>0</b><span>images shared between splits</span></div>
       </div>
-      <div class="twobox">
+      <div class="bx story wide">
+        <div class="twobox">
         <div><h4>Problem</h4><p>Both dishes are rice with toppings in a bowl, so colour alone is not enough. A small dataset also makes it easy to fool yourself with a buggy pipeline.</p></div>
         <div><h4>What I built</h4><p>A CNN trained on 2,000 Food-101 images after explicit sanity checks, an API-key-protected FastAPI endpoint with upload validation, and a React front end.</p></div>
       </div>
-      <details>
+      </div>
+      <div class="bx stacktile"><div class="bx-label">Stack</div>
+        <ul class="stack"><li>PyTorch</li><li>torchvision</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>Hugging Face Spaces</li><li>React</li><li>TypeScript</li></ul>
+      </div>
+      <details class="bx more">
         <summary>Details</summary>
         <ul>
           <li>Split 600 / 150 / 250 images per class into train, validation and test, with an automated check that no image appears in two splits.</li>
@@ -223,27 +254,32 @@
     </article>
 
     <!-- Hotel -->
-    <article class="project">
-      <div class="head">
-        <div>
-          <h3>Hotel Booking Cancellation Prediction</h3>
-          <p class="tagline">Predicts whether a reservation will be cancelled, with an MLOps pipeline that deploys to AWS.</p>
-        </div>
+    <article class="project bento" data-cat="ml">
+      <div class="bx title">
+        <div class="bx-cat">05 · Machine learning · MLOps</div>
+        <h3>Hotel Booking Cancellation Prediction</h3>
+        <p class="tagline">Predicts whether a reservation will be cancelled, with an MLOps pipeline that deploys to AWS.</p>
         <div class="links"><a href="https://github.com/agus787-dev/hotel-booking-cancellation-prediction" target="_blank" rel="noopener">GitHub</a></div>
       </div>
-      <ul class="stack"><li>Scikit-learn</li><li>imbalanced-learn</li><li>FastAPI</li><li>Gradio</li><li>Docker</li><li>Docker Hub</li><li>GitHub Actions</li><li>AWS EC2</li></ul>
       <div class="metrics">
         <div class="metric"><b>F1 0.79</b><span>best cross-validated score</span></div>
         <div class="metric"><b>119K</b><span>bookings (95K train / 24K test)</span></div>
         <div class="metric"><b>AWS EC2</b><span>deployed by GitHub Actions</span></div>
       </div>
-      <div class="twobox">
+      <div class="bx viz">
+        <h4>Pipeline</h4>
+      <ul class="pipeline"><li>119,390 bookings</li><li class="arrow">→</li><li>Feature selection</li><li class="arrow">→</li><li>SMOTE (train only)</li><li class="arrow">→</li><li class="hl">ExtraTrees + search</li><li class="arrow">→</li><li>Threshold tuning</li><li class="arrow">→</li><li>Docker Hub → EC2</li></ul>
+      </div>
+      <div class="bx story">
+        <div class="twobox">
         <div><h4>Problem</h4><p>Cancellations are the minority class, so accuracy is misleading, and resampling done in the wrong place leaks test information into training.</p></div>
         <div><h4>What I built</h4><p>One leakage-safe pipeline (feature selection, SMOTE, ExtraTrees), a tuned decision threshold stored with the model, and a CI/CD pipeline that tests a live container and deploys it to EC2.</p></div>
       </div>
-      <h4>Pipeline</h4>
-      <ul class="pipeline"><li>119,390 bookings</li><li class="arrow">→</li><li>Feature selection</li><li class="arrow">→</li><li>SMOTE (train only)</li><li class="arrow">→</li><li class="hl">ExtraTrees + search</li><li class="arrow">→</li><li>Threshold tuning</li><li class="arrow">→</li><li>Docker Hub → EC2</li></ul>
-      <details>
+      </div>
+      <div class="bx stacktile"><div class="bx-label">Stack</div>
+        <ul class="stack"><li>Scikit-learn</li><li>imbalanced-learn</li><li>FastAPI</li><li>Gradio</li><li>Docker</li><li>Docker Hub</li><li>GitHub Actions</li><li>AWS EC2</li></ul>
+      </div>
+      <details class="bx more">
         <summary>Details</summary>
         <ul>
           <li>Cleaned the data into 95,318 training and 23,830 test bookings.</li>
@@ -256,28 +292,31 @@
     </article>
 
     <!-- Order returns -->
-    <article class="project">
-      <div class="head">
-        <div>
-          <h3>E-commerce Order Return Prediction</h3>
-          <p class="tagline">Predicts whether an order will be returned, comparing classical models with a neural network.</p>
-        </div>
+    <article class="project bento" data-cat="ml">
+      <div class="bx title">
+        <div class="bx-cat">06 · Machine learning · Tabular</div>
+        <h3>E-commerce Order Return Prediction</h3>
+        <p class="tagline">Predicts whether an order will be returned, comparing classical models with a neural network.</p>
         <div class="links">
           <a href="https://orderreturnfrontend-src.vercel.app" target="_blank" rel="noopener">Live</a>
           <a href="https://github.com/agus787-dev/order_return_prediction" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <ul class="stack"><li>Pandas</li><li>Scikit-learn</li><li>PyTorch</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li><li>GitHub Actions</li><li>React</li></ul>
       <div class="metrics">
         <div class="metric"><b>ROC-AUC 0.73</b><span>best model</span></div>
         <div class="metric"><b>F1 0.65</b><span>recall 0.69, noisy target</span></div>
         <div class="metric"><b>100K</b><span>orders, 227 encoded features</span></div>
       </div>
-      <div class="twobox">
+      <div class="bx story wide">
+        <div class="twobox">
         <div><h4>Problem</h4><p>Returns are noisy and depend on many weak signals. The question was whether a neural network beats well-engineered classical models on tabular data.</p></div>
         <div><h4>What I built</h4><p>Three modelling tiers on 100,000 orders, a typed FastAPI service, and a React dashboard where a user enters an order and sees the prediction.</p></div>
       </div>
-      <details>
+      </div>
+      <div class="bx stacktile"><div class="bx-label">Stack</div>
+        <ul class="stack"><li>Pandas</li><li>Scikit-learn</li><li>PyTorch</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li><li>GitHub Actions</li><li>React</li></ul>
+      </div>
+      <details class="bx more">
         <summary>Details</summary>
         <ul>
           <li>Built a Scikit-learn baseline, then improved feature-engineered models, then a PyTorch MLP on 227 encoded features (64K / 16K / 20K split, early stopping).</li>
@@ -287,17 +326,85 @@
         </ul>
       </details>
     </article>
+    <!-- Lavash House -->
+    <article class="project bento" data-cat="rl">
+      <div class="bx title">
+        <div class="bx-cat">07 · Reinforcement learning</div>
+        <h3>Lavash House: Reinforcement Learning for Daily Inventory</h3>
+        <p class="tagline">A PPO agent that decides how much chicken a simulated lavash store in Jinju should prepare each morning.</p>
+        <div class="links">
+          <a href="https://github.com/agus787-dev/MyStore" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://my-store-gules-xi.vercel.app" target="_blank" rel="noopener">Live</a>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>+5.8%</b><span>profit vs. the best rule-based policy</span></div>
+        <div class="metric"><b>63 → 21</b><span>lost orders per 90-day episode</span></div>
+        <div class="metric"><b>3 kg</b><span>waste vs. 437 kg at maximum preparation</span></div>
+        <div class="metric"><b>1.86M</b><span>training steps in 441 s on CPU</span></div>
+      </div>
+      <div class="bx viz">
+        <h4>Pipeline</h4>
+      <ul class="pipeline"><li>Store spec</li><li class="arrow">→</li><li>Weather, holidays, personas</li><li class="arrow">→</li><li>Gymnasium env</li><li class="arrow">→</li><li>Profit reward</li><li class="arrow">→</li><li class="hl">Train PPO</li><li class="arrow">→</li><li>Evaluate vs. 4 baselines</li><li class="arrow">→</li><li>Canvas replay</li></ul>
+      <h4>Mean profit on four held-out 2025 episodes</h4>
+      <div class="bars">
+        <div class="bar"><span>Random action</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="val">25.4M</span></div>
+        <div class="bar"><span>Always maximum</span><div class="track"><div class="fill" style="width:90.3%"></div></div><span class="val">32.2M</span></div>
+        <div class="bar"><span>Stock-aware rule</span><div class="track"><div class="fill" style="width:94.5%"></div></div><span class="val">33.7M</span></div>
+        <div class="bar"><span>PPO v1</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">35.7M</span></div>
+      </div>
+      </div>
+      <div class="bx story">
+        <div class="twobox">
+        <div><h4>Problem</h4><p>Prepare too little chicken and customers leave, which hurts reputation and future demand. Prepare too much and it is thrown away after two days. Demand changes with weekdays, rain, holidays and university vacations.</p></div>
+        <div><h4>What I built</h4><p>A Gymnasium store simulation driven by real historical weather, Korean holidays and 100 synthetic customer personas; a PPO agent with a profit reward; four baseline policies; and a browser replay of every evaluated episode.</p></div>
+      </div>
+      </div>
+      <div class="bx stacktile"><div class="bx-label">Stack</div>
+        <ul class="stack"><li>Python</li><li>Gymnasium</li><li>Stable-Baselines3 (PPO)</li><li>PyTorch</li><li>DuckDB</li><li>Pandas</li><li>Open-Meteo API</li><li>HTML Canvas</li></ul>
+      </div>
+      <details class="bx more">
+        <summary>Details</summary>
+        <h4>What I did</h4>
+        <ul>
+          <li>Wrote the store specification first: prices, costs, a 0 / 5 / 10 / 15 kg action set, 90-day episodes, chicken disposal after two days, a reputation score that falls after stock-outs, and demand multipliers for weekends, rain, vacations and holidays.</li>
+          <li>Built the inputs reproducibly: 10 years of daily Jinju precipitation from the Open-Meteo API, the Korean holiday calendar, and 100 Jinju personas sampled with a fixed seed from NVIDIA Nemotron-Personas-Korea through DuckDB.</li>
+          <li>Implemented the environment with automated checks for stock conservation, profit arithmetic and seeded replays, and passed Gymnasium's <code>check_env</code>.</li>
+          <li>Validated the simulation with four rule-based policies before training: preparing the maximum every day is <em>not</em> optimal, so the agent has a real trade-off to learn.</li>
+          <li>Trained PPO on 2016–2024 dates and evaluated every policy on the same held-out 2025 episodes and seed.</li>
+        </ul>
+        <h4>What I learned</h4>
+        <ul>
+          <li><b>Reward design is a trade-off.</b> A v2 reward with a lost-order penalty cut lost orders to 2, but pushed waste to 5.66 kg, above the 5 kg limit, so I kept v1.</li>
+          <li><b>The agent found what the rule missed:</b> it accepted a little waste to avoid stock-outs, which kept reputation and future demand high.</li>
+          <li><b>Know the limits of a simulation.</b> Results are for an assumed store, and historical weather is used as a perfect forecast.</li>
+        </ul>
+      </details>
+    </article>
   </div>
 </section>
 
 <!-- ===================== FULL-STACK ===================== -->
 <section id="fullstack" class="alt">
   <div class="wrap">
+    <p class="kicker">02 · Full-stack</p>
     <h2>Full-Stack Projects</h2>
-    <p class="sub">Production web applications I built at work. The code belongs to the company, so only the product sites are linked.</p>
-    <div class="grid2">
-      <div class="item">
-        <div class="head" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+    <p class="sub">Web applications I built before moving into AI. Edu Tizim and Bito were built at work, so only the product sites are linked.</p>
+    <div class="grid3">
+      <div class="item reveal">
+        <div class="ihead">
+          <div><h3>Seleor Clone</h3><div class="meta">Full-stack e-commerce platform</div></div>
+          <div class="links"><a href="https://github.com/agus787-dev/seleor-clone" target="_blank" rel="noopener">GitHub</a><a href="https://seleor-clone-nine.vercel.app/" target="_blank" rel="noopener">Live</a></div>
+        </div>
+        <ul class="stack"><li>Next.js 14</li><li>TypeScript</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>NextAuth</li><li>Express</li><li>MongoDB</li><li>Stripe</li></ul>
+        <ul>
+          <li>Built a storefront, a customer dashboard and an admin panel for products, customers, orders and payments.</li>
+          <li>Integrated Stripe Checkout with webhooks and the Payme, Click and Uzum merchant APIs.</li>
+          <li>Added email-OTP sign-up (NextAuth, JWT, Nodemailer) and rate limiting on both client and API.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="ihead">
           <div><h3>Edu Tizim</h3><div class="meta">CRM for education centres</div></div>
           <div class="links"><a href="http://edutizim.uz/" target="_blank" rel="noopener">Live</a></div>
         </div>
@@ -305,29 +412,32 @@
         <ul>
           <li>Built real-time chat and notifications with Socket.IO and Firebase.</li>
           <li>Made the web application 40% faster through caching and code optimization.</li>
-          <li>Localized the application into multiple languages with react-i18next.</li>
+          <li>Made the platform multilingual with react-i18next.</li>
         </ul>
       </div>
-      <div class="item">
-        <div class="head" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+      <div class="item reveal">
+        <div class="ihead">
           <div><h3>Bito</h3><div class="meta">ERP for business automation</div></div>
           <div class="links"><a href="https://sales.bito.uz/" target="_blank" rel="noopener">Live</a></div>
         </div>
-        <ul class="stack"><li>React</li></ul>
+        <ul class="stack"><li>React</li><li>React Query</li><li>Material UI</li><li>React Bootstrap</li><li>REST</li><li>Socket.IO</li></ul>
         <ul>
-          <li>Built sales, discount and product-return flows that keep working offline, without an Internet connection.</li>
+          <li>Built offline sales, discounts and product returns that keep working without an Internet connection.</li>
           <li>Built ordering and inventory management for goods and raw materials.</li>
+          <li>Sped up app startup and data loading by 70% with React Query and local caching.</li>
         </ul>
       </div>
     </div>
-    <p class="note">Both sites are the product pages; the application itself is shown in a demo that can be booked there.</p>
+    <p class="note">Edu Tizim and Bito links open the product pages; the applications are shown in a demo that can be booked there.</p>
   </div>
 </section>
 
 <!-- ===================== EXPERIENCE ===================== -->
 <section id="experience">
   <div class="wrap">
+    <p class="kicker">03 · Experience</p>
     <h2>Experience</h2>
+    <p class="sub">Four roles, from front-end intern to full-stack developer to ML/DL teaching assistant.</p>
     <div class="timeline">
       <div class="row">
         <div class="when">Apr 2025 – Present<br>Seoul, South Korea</div>
@@ -378,16 +488,24 @@
 <!-- ===================== SKILLS & EDUCATION ===================== -->
 <section id="skills" class="alt">
   <div class="wrap">
-    <h2>Skills</h2>
-    <p class="sub">Tools I have used in the projects above.</p>
-    <dl class="skills">
-      <dt>LLMs</dt><dd>Transformer architecture, pre-training from scratch, BPE tokenizer training, SFT, LoRA / QLoRA (PEFT, bitsandbytes), RLHF, DPO, RAG, evaluation design, Hugging Face Transformers, Qwen2.5, prompt engineering</dd>
-      <dt>Deep Learning</dt><dd>PyTorch, CNNs, image classification, video action recognition, mixed-precision (AMP) training, OpenCV</dd>
-      <dt>ML &amp; Data</dt><dd>Scikit-learn, imbalanced-learn (SMOTE), hyperparameter search, cross-validation, Pandas, NumPy, data cleaning, deduplication, PII masking</dd>
-      <dt>MLOps</dt><dd>FastAPI, Docker, GitHub Actions, pytest, Hugging Face Spaces, AWS EC2, Railway, Kaggle / Colab GPUs</dd>
-      <dt>Frontend</dt><dd>React 19, Next.js, TypeScript, Vite, Tailwind CSS, TanStack Query, Redux Toolkit, Material UI</dd>
-      <dt>Backend &amp; Tools</dt><dd>Node.js, Express, MongoDB, MySQL, REST, JWT, OAuth 2.0, Socket.IO, Git, Linux</dd>
-    </dl>
+    <p class="kicker">04 · Skills</p>
+    <h2>Skills as a Network</h2>
+    <p class="sub">Each input neuron is a skill area. Hover or tap one to see what flows through it into the roles I am applying for.</p>
+    <div class="nn-wrap reveal">
+      <svg id="nn" viewBox="0 0 800 520" role="img" aria-label="Skills drawn as a neural network"></svg>
+      <aside class="nn-panel" id="nnPanel" aria-live="polite"></aside>
+    </div>
+    <noscript>
+      <dl class="skills">
+        <dt>LLMs</dt><dd>Transformer architecture, pre-training from scratch, BPE tokenizer training, SFT, LoRA / QLoRA, RLHF, DPO, RAG, evaluation design, Hugging Face Transformers, Qwen2.5</dd>
+        <dt>Deep Learning</dt><dd>PyTorch, CNNs, image classification, video action recognition, mixed precision, OpenCV</dd>
+        <dt>Reinforcement</dt><dd>PPO, Gymnasium, Stable-Baselines3, reward design</dd>
+        <dt>ML &amp; Data</dt><dd>Scikit-learn, imbalanced-learn, Pandas, NumPy, DuckDB</dd>
+        <dt>MLOps</dt><dd>FastAPI, Docker, GitHub Actions, pytest, Hugging Face Spaces, AWS EC2, Vercel</dd>
+        <dt>Frontend</dt><dd>React 19, Next.js, TypeScript, Tailwind CSS, TanStack Query</dd>
+        <dt>Backend</dt><dd>Node.js, Express, MongoDB, MySQL, Firebase, Socket.IO, Stripe</dd>
+      </dl>
+    </noscript>
 
     <h2 style="margin-top:48px">Education</h2>
     <div class="timeline">
@@ -411,17 +529,29 @@
 <!-- ===================== CONTACT ===================== -->
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p class="sub" style="margin-bottom:0">Open to AI/ML and LLM engineering roles and internships in Korea.</p>
-    <div class="btns">
+    <p class="kicker">05 · Contact</p>
+    <h2>Let's talk</h2>
+    <div class="term reveal">
+      <div class="term-bar"><i></i><i></i><i></i><span>inference.py</span></div>
+<pre><span class="c">&gt;&gt;&gt;</span> model.generate("How can I reach Asadbek?")
+<span class="o">{
+  "email":    "<a href="mailto:asadbekkhudayberdiyev07@gmail.com">asadbekkhudayberdiyev07@gmail.com</a>",
+  "phone":    "+82 10-5586-0444",
+  "github":   "<a href="https://github.com/agus787-dev" target="_blank" rel="noopener">github.com/agus787-dev</a>",
+  "location": "Seoul, South Korea",
+  "status":   "open to AI/LLM roles and internships"
+}</span></pre>
+    </div>
+    <div class="btns center">
       <a class="btn primary" href="mailto:asadbekkhudayberdiyev07@gmail.com">Email me</a>
       <a class="btn ghost" href="Asadbek_Khudayberdiev_CV.pdf" download>Download CV</a>
-      <a class="btn ghost" href="https://github.com/agus787-dev" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
 
 <footer>© 2026 Asadbek Khudayberdiev</footer>
 
+<script src="i18n.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
